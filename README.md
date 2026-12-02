@@ -30,7 +30,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 \
   torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2
 ```
 
-The full experiment environment is recorded in [experiment.yml](experiment.yml). A fresh `conda env create -n oar -f experiment.yml` encounters conflicting public package requirements on Python 3.10. The pinned OpenCV wheel (`4.13.0.90`) requires NumPy 2 or newer, and `bitsandbytes==0.49.2` requires PyTorch 2.3 or newer. Clean-install validation of the full environment, including the KNN-CUDA and PointNet++ extensions, is pending.
+For the full list of package versions used in the experiments, see [experiment.yml](experiment.yml).
 
 ## Data and weights
 
@@ -41,7 +41,7 @@ All paths are relative to the repository root.
 | 3DSSG | Relation annotations, class vocabularies, and official train/validation splits | `data/3DSSG_subset/` | [3DSSG dataset](https://3dssg.github.io/) |
 | 3RScan | Raw point cloud for each scan | `data/3RScan/<scan_id>/` | [Request 3RScan access](https://waldjohannau.github.io/RIO/) |
 | 3RScan registration metadata | `3RScan.json`, `references.txt`, and `rescans.txt` | `data/files/` | [Registration metadata](https://github.com/ShunChengWu/3DSSG/tree/main/files) |
-| RI-MAE | Object encoder initialization checkpoint | `object_ckpt/rimae_pretrain_obj_bg_91.6.pth` | Download link pending |
+| RI-MAE | Object encoder initialization checkpoint | `object_ckpt/rimae_pretrain_obj_bg_91.6.pth` | [RI-MAE project](https://github.com/kunmingsu07/RI-MAE) |
 
 Once the preprocessing script is released, run it from the `oar` environment to align the 3RScan point clouds.
 
